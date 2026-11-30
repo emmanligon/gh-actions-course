@@ -18,9 +18,15 @@ jobs:
               run: echo "$GITHUB_OUTPUT"
             - name: Build
               id: build
-              run: echo "status=${{ inputs.build-status }}" >> $GITHUB_OUTPUT
+              run: |
+                echo "$GITHUB_OUTPUT"
+                echo "status=${{ inputs.build-status }}" >> $GITHUB_OUTPUT
+                echo "output1=value1" >> $GITHUB_OUTPUT
+                echo "output2=value2" >> $GITHUB_OUTPUT
+                cat "$GITHUB_OUTPUT"
         outputs:
             build-status: ${{ steps.build.outputs.status }}
+            # output1: ${{ steps.build.outputs.output1 }}
     deploy:
         runs-on: ubuntu-latest
         if: ${{ needs.build.outputs.build-status == 'success' }}
@@ -28,3 +34,6 @@ jobs:
         steps:
             - name: Deploy
               run: echo "Deploying"
+            # - name: Print Outputs
+            #   run: |
+            #     echo "Output 1: ${{ needs.build.outputs.output1 }}"
