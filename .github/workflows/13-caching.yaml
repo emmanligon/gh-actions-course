@@ -7,6 +7,13 @@ on:
                 type: boolean
                 default: true
                 description: Whether to execute cache step
+            node-version:
+                description: Node version
+                type: choice
+                options:
+                    - 24.x
+                    - 26.x
+                default: 24.x
 
 jobs:
     build:
@@ -20,7 +27,7 @@ jobs:
             - name: Setup Node
               uses: actions/setup-node@v3
               with:
-                  node-version: '24.x'
+                  node-version: ${{ inputs.node-version }}
             - name: Install Dependencies
               run: npm ci
             - name: Testing
@@ -29,4 +36,3 @@ jobs:
               run: npm run build
             - name: Deploying to nonprod
               run: echo "Deploying to nonprod"
-              
