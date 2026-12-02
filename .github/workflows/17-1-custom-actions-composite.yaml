@@ -9,6 +9,7 @@ on:
     workflow_dispatch:
         inputs:
             target-env:
+                description: Which environment to target for dependency installation
                 type: choice
                 options:
                     - dev
@@ -28,6 +29,7 @@ jobs:
               with:
                 node-version: '24.x'
                 working-dir: ${{ env.working-directory }}
+                target-env: ${{ inputs.target-env }}
             - name: Test
               run: npm run test
             - name: Build
